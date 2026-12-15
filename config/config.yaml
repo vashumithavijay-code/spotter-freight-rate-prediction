@@ -1,0 +1,58 @@
+project:
+  name: spotter-freight-rate-prediction
+  random_seed: 42
+
+paths:
+  train_data: data/train_test.csv
+  validation_data: data/validation.csv
+  validation_template: data/validation_predictions_template.csv
+  december_inputs: data/december_chart_inputs.csv
+  validation_predictions: validation_predictions.csv
+  december_output_copy: outputs/december_predictions.csv
+  model_artifact: models/freight_rate_model.joblib
+  metrics_summary: reports/metrics_summary.json
+  benchmark_results: reports/benchmark_results.json
+  figures_dir: reports/figures
+  scorer_results_dir: scorer_results
+  report_pdf: reports/Spotter_ML_Engineer_Assessment_Report.pdf
+
+validation:
+  primary_cutoff_date: "2025-09-01"
+  inner_early_stop_date: "2025-08-01"
+  expanding_folds:
+    - "2025-07-01"
+    - "2025-08-01"
+    - "2025-09-01"
+    - "2025-10-01"
+
+features:
+  drop_quote_signal: true
+  use_cyclic_doy: true
+  use_route_frequency: true
+  equipment_categories:
+    - "Dry Van"
+    - "Flatbed"
+    - "Reefer"
+
+training:
+  target_mode: "rpm"
+  rpm_winsor_lower: 1.2
+  rpm_winsor_upper: 3.8
+  min_predicted_rate: 1.0
+  blend_weight_et: 0.55
+  blend_weight_lgb: 0.45
+  extra_trees:
+    n_estimators: 250
+    max_depth: 20
+    min_samples_leaf: 4
+    max_features: 0.85
+  lightgbm:
+    objective: "regression_l1"
+    n_estimators: 900
+    learning_rate: 0.03
+    num_leaves: 95
+    min_child_samples: 25
+    reg_lambda: 1.0
+    subsample: 0.85
+    subsample_freq: 1
+    colsample_bytree: 0.85

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large raw datasets & binaries (assessment policy: avoid publishing raw data)
+data/train_test.csv
+data/validation.csv
+data/validation_predictions_template.csv
+models/*.joblib
+*.log
